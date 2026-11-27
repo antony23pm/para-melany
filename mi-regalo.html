@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Melany</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ede6;--h:#8a6fc255;--win:#b7a0e6;--pap:#fffaf3;--grid:#ece2f7;--tx:#3a2a4d;--ink:#3a2a4d;--ok:#d4506f;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14101e;--h:#b79cff40;--win:#5d4a9a;--pap:#1f1830;--grid:#2c2341;--tx:#efe6ff;--ink:#b79cff;--ok:#ff8fa8;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);font-family:VT323,"Courier New",monospace}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.bg{position:fixed;color:var(--h);animation:fl 9s ease-in-out infinite;pointer-events:none;font-size:16px}
+@keyframes fl{50%{transform:translateY(-16px)}}
+#ventana{width:100%;max-width:440px;border:3px solid var(--ink);background:var(--win);box-shadow:7px 7px 0 var(--ink)}
+#barra{display:flex;justify-content:space-between;padding:4px 10px;color:var(--tx);font-size:21px;letter-spacing:.06em}
+#pantalla{margin:0 10px;border:3px solid var(--ink);padding:14px;min-height:400px;max-height:70vh;overflow-y:auto;color:var(--tx);font-size:23px;line-height:1.25;background:linear-gradient(var(--grid) 1px,#0000 1px) 0 0/100% 22px,linear-gradient(90deg,var(--grid) 1px,#0000 1px) 0 0/22px 100%,var(--pap)}
+#estado{display:flex;justify-content:space-between;padding:3px 12px 5px;font-size:17px;color:var(--tx)}
+.l{margin:0 0 8px;word-wrap:break-word}
+.act::after{content:"█";margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.peq{font-size:18px;opacity:.75}.err{color:var(--ok)}.ok{color:var(--ok)}
+.p{font-size:25px;margin-bottom:14px}
+button,input{font:inherit;color:var(--tx);background:var(--pap);border:2px solid var(--ink);padding:3px 10px}
+button{cursor:pointer;box-shadow:3px 3px 0 var(--ink)}button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+#play{display:block;margin:24px auto;font-size:32px;padding:10px 22px;animation:pu 1.3s infinite}
+@keyframes pu{50%{transform:scale(1.06)}}
+#clave{width:48%;font-size:22px;margin-right:6px;outline:none}
+#cv{display:block;margin:0 auto;filter:drop-shadow(0 0 8px var(--ok))}
+#cv.late{animation:lat 1.4s ease-in-out infinite}
+@keyframes lat{50%{transform:scale(1.04)}}
+.final{text-align:center;font-size:34px;color:var(--ok);margin-top:10px}
+.centro{text-align:center}
+.sub{text-align:center;font-size:36px;color:var(--ok);margin:16px 0 6px}
+textarea{display:block;width:100%;font:inherit;font-size:22px;color:var(--tx);background:var(--pap);border:2px solid var(--ink);padding:6px 8px;margin:8px 0;outline:none;resize:none}
+#otra{display:block;margin:14px auto 0;font-size:20px}
+</style></head><body>
+<div id="ventana"><div id="barra"><span id="titulo">♥</span><span>_ ▫ x</span></div><div id="pantalla"></div></div>
+<script>
+// Edita estas cosas a tu gusto
+const CLAVES = ['eres tu', 'tu'];
+const FINAL = 'para ti, Melany ♥';
+const MENSAJE = [
+  'Quería decirte algo sin enredarme: te extraño mucho.',
+  'Aunque no hablemos tanto, no dejo de pensar en ti. Me pasa en los días tranquilos y también en los complicados.',
+  'La distancia a veces se siente más grande de lo que es. Aun así, sigues por aquí, en mi cabeza.',
+  'No quería que fuera solo otro mensaje, así que lo hice con lo que sé hacer: código.',
+  'Eso. Que me importas, y quería que lo supieras.'
+];
+const $ = s => document.querySelector(s), P = $('#pantalla'), T = $('#titulo');
+let rapido = false, escritos = 0;
+addEventListener('pointerdown', () => { rapido = true; setTimeout(() => rapido = false, 1500); }); // tocar acelera
+const dormir = ms => new Promise(r => setTimeout(r, rapido ? ms / 6 : ms));
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
+function nueva(cls = '') { const d = document.createElement('div'); d.className = 'l ' + cls; P.append(d); return d; }
+async function tipear(el, txt, vel = 42) {
+  el.classList.add('act');
+  for (const c of txt) {
+    el.textContent += c; P.scrollTop = P.scrollHeight;
+    await dormir(/[.,;:?!…]/.test(c) ? vel * 5 : vel + Math.random() * 25);
+  }
+  el.classList.remove('act');
+}
+async function pedirClave() {
+  await tipear(nueva(), '> esto tiene clave ♥');
+  const l = nueva(); await tipear(l, '> contraseña: ');
+  const i = document.createElement('input'); i.autocomplete = 'off'; i.autocapitalize = 'off'; i.enterKeyHint = 'go'; i.id = 'clave';
+  const ok = document.createElement('button'); ok.textContent = 'OK'; l.append(i, ok); i.focus();
+  await tipear(nueva('peq'), 'pista: ¿a quién extraño? (dos palabras)');
+  for (let n = 1; ; n++) {
+    await new Promise(r => { ok.onclick = r; i.onkeydown = e => e.key === 'Enter' && r(); });
+    if (CLAVES.map(norm).includes(norm(i.value))) return;
+    i.value = ''; const m = nueva('err');
+    if (n >= 3) { await tipear(m, '> te dejo pasar igual ♥'); return; }
+    await tipear(m, '> esa no es, piénsalo con el corazón'); i.focus();
+  }
+}
+async function carta() {
+  P.innerHTML = ''; await dormir(700);
+  for (const par of MENSAJE) { await tipear(nueva('p'), par, 38); await dormir(750); }
+}
+const WHATSAPP = '51977657454';  // tu número con código de país, sin + ni espacios; si lo dejas vacío ella elige a dónde enviarlo
+async function responder() {
+  await dormir(800);
+  await tipear(nueva('centro'), '¿quieres decirme algo?', 45);
+  const t = document.createElement('textarea'); t.rows = 3; t.placeholder = 'escribe aquí...';
+  const e = document.createElement('button'); e.textContent = 'enviar ♥';
+  P.append(t, e); t.focus(); P.scrollTop = P.scrollHeight;
+  await new Promise(r => { e.onclick = () => t.value.trim() ? r() : t.focus(); });
+  const texto = t.value.trim(); t.remove(); e.remove();
+  await tipear(nueva('p'), '> ' + texto, 30);
+  if (WHATSAPP) window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank');
+  else if (navigator.share) { try { await navigator.share({ text: texto }); } catch (x) {} }
+  else { try { await navigator.clipboard.writeText(texto); } catch (x) {} }
+  await tipear(nueva('ok'), 'gracias por escribirme ♥', 40);
+}
+async function corazon() {
+  await dormir(1300); P.innerHTML = ''; 
+  const cv = document.createElement('canvas'); cv.id = 'cv'; P.append(cv);
+  const w = P.clientWidth - 28, h = Math.min(300, w * .95), d = devicePixelRatio || 1;
+  cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.width = w * d; cv.height = h * d;
+  const g = cv.getContext('2d'); g.scale(d, d);
+  g.lineWidth = 1; g.lineCap = 'round';
+  const N = 120, esc = Math.min(w / 2.05, h / 1.75);
+  const punto = (i, e = 1) => {                              // punto i del corazón, e = escala
+    const t = 2 * Math.PI * i / N;
+    const x = 16 * Math.sin(t) ** 3 / 17;
+    const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17 + .12;
+    return [w / 2 + x * e * esc, h / 2 - (y * e + .08) * esc];
+  };
+  const capas = 14;
+  for (let c = 0; c < capas; c++) {                          // corazones uno dentro de otro
+    const t = c / capas, e = 1 - .9 * t;
+    g.strokeStyle = `hsl(${345 + 35 * t},${72 + 8 * t}%,${52 + 10 * t}%)`;
+    for (let i = 0; i < N; i += 8) {
+      g.beginPath(); g.moveTo(...punto(i, e));
+      for (let j = i + 1; j <= i + 8; j++) g.lineTo(...punto(j % N, e));
+      g.stroke(); await dormir(9);
+    }
+  }
+  g.strokeStyle = 'hsla(255,55%,68%,.5)';                    // y luego las rayas que se cruzan
+  const vistas = new Set();
+  for (const dif of [44, -44]) {
+    for (let i = 0; i < N; i++) {
+      const j = ((N - i + dif) % N + N) % N, clave = Math.min(i, j) + '-' + Math.max(i, j);
+      if (vistas.has(clave)) continue; vistas.add(clave);
+      g.beginPath(); g.moveTo(...punto(i)); g.lineTo(...punto(j)); g.stroke(); await dormir(12);
+    }
+  }
+  cv.classList.add('late'); await dormir(700);
+  await tipear(nueva('final'), FINAL, 90);
+  await tipear(nueva('peq centro'), 'hecho con código y con amor por Antony', 40);
+  await responder();
+  const b = document.createElement('button'); b.id = 'otra'; b.textContent = '↻ otra vez'; b.onclick = iniciar; P.append(b);
+}
+async function iniciar() {
+  P.innerHTML = '';
+  await tipear(nueva(), '> hola Melany, te tengo algo de mi para ti');
+  const b = document.createElement('button'); b.id = 'play'; b.textContent = '▶ dale play'; P.append(b);
+  await new Promise(r => b.onclick = r); b.remove();
+  for (const t of ['> buscando a Melany ... ♥', '> cargando lo que no te dije ... ok', '> compilando mi amor ... 100%']) { await tipear(nueva(), t, 28); await dormir(250); }
+  await pedirClave();
+  await tipear(nueva('ok'), '> eras tú. pasa ♥'); await dormir(900);
+  await carta(); await corazon();
+}
+for (let i = 0; i < 26; i++) {                              // corazoncitos de fondo
+  const s = document.createElement('span'); s.className = 'bg'; s.textContent = '♥';
+  s.style.cssText = `left:${Math.random() * 100}vw;top:${Math.random() * 100}vh;font-size:${12 + Math.random() * 14}px;animation-delay:${-Math.random() * 9}s`;
+  document.body.append(s);
+}
+iniciar();
+</script></body></html>
