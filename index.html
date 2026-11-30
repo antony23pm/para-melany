@@ -75,7 +75,7 @@ async function pedirClave() {
 }
 async function carta() {
   P.innerHTML = ''; await dormir(700);
-  for (const par of MENSAJE) { await tipear(nueva('p'), par, 38); await dormir(750); }
+for (const par of MENSAJE) { await tipear(nueva('p'), par, 80); await dormir(1500 + par.length * 30); }
 }
 const WHATSAPP = '51977657454';  
 async function responder() {
