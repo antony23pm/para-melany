@@ -37,7 +37,7 @@ textarea{display:block;width:100%;font:inherit;font-size:22px;color:var(--tx);ba
 <div id="ventana"><div id="barra"><span id="titulo">♥</span><span>_ ▫ x</span></div><div id="pantalla"></div></div>
 <script>
 
-const CLAVES = ['eres tu', 'melany'];
+const CLAVES = ['eres tu'];
 const FINAL = 'para ti ♥';
 const MENSAJE = [
   'Quería decirte algo sin enredarme: te extraño mucho.',
@@ -70,7 +70,7 @@ async function pedirClave() {
     if (CLAVES.map(norm).includes(norm(i.value))) return;
     i.value = ''; const m = nueva('err');
     if (n >= 3) { await tipear(m, '> te dejo pasar igual ♥'); return; }
-    await tipear(m, '> esa no es, piénsalo con el corazón'); i.focus();
+    await tipear(m, '> esa no es, piénsalo más'); i.focus();
   }
 }
 async function carta() {
@@ -127,16 +127,16 @@ async function corazon() {
   }
   cv.classList.add('late'); await dormir(700);
   await tipear(nueva('final'), FINAL, 90);
-  await tipear(nueva('peq centro'), 'hecho con código y con amor por mi', 40);
+  await tipear(nueva('peq centro'), 'hecho con código y con amor por mí', 40);
   await responder();
   const b = document.createElement('button'); b.id = 'otra'; b.textContent = '↻ otra vez'; b.onclick = iniciar; P.append(b);
 }
 async function iniciar() {
   P.innerHTML = '';
-  await tipear(nueva(), '> hola Melany, te tengo algo de mi para ti');
+  await tipear(nueva(), '> hola Melany, tengo algo de mí para ti');
   const b = document.createElement('button'); b.id = 'play'; b.textContent = '▶ dale play'; P.append(b);
   await new Promise(r => b.onclick = r); b.remove();
-  for (const t of ['> buscando a Melany ... ♥', '> cargando lo que no te dije ... ok', '> compilando  ... 100%']) { await tipear(nueva(), t, 28); await dormir(250); }
+  for (const t of ['> buscando lo que escribí :)  ... ♥', '> cargando lo que no te dije ... ok', '> compilando  ... 100%']) { await tipear(nueva(), t, 28); await dormir(250); }
   await pedirClave();
   await tipear(nueva('ok'), '> eras tú. pasa ♥'); await dormir(900);
   await carta(); await corazon();
