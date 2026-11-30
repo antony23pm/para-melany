@@ -38,13 +38,13 @@ textarea{display:block;width:100%;font:inherit;font-size:22px;color:var(--tx);ba
 <script>
 
 const CLAVES = ['eres tu', 'melany'];
-const FINAL = 'para ti, Melany ♥';
+const FINAL = 'para ti ♥';
 const MENSAJE = [
   'Quería decirte algo sin enredarme: te extraño mucho.',
-  'Aunque no hablemos tanto, no dejo de pensar en ti. Me pasa en los días tranquilos y también en los complicados.',
-  'La distancia a veces se siente más grande de lo que es. Aun así, sigues por aquí, en mi cabeza.',
-  'No quería que fuera solo otro mensaje, así que lo hice con lo que sé hacer: código.',
-  'Eso. Que me importas, y quería que lo supieras.'
+  'Aunque no hablemos tanto, no dejo de pensar en ti.',
+  'La distancia a veces se siente más grande de lo que es. Aun así, sigues en mi cabeza.',
+  'No quería que fuera solo otro mensaje, así que quise hacer algo diferente.',
+  'Me importas más de lo que piensas, y quería que lo supieras.'
 ];
 const $ = s => document.querySelector(s), P = $('#pantalla'), T = $('#titulo');
 let rapido = false, escritos = 0;
@@ -61,11 +61,10 @@ async function tipear(el, txt, vel = 42) {
   el.classList.remove('act');
 }
 async function pedirClave() {
-  await tipear(nueva(), '> esto tiene clave ♥');
   const l = nueva(); await tipear(l, '> contraseña: ');
   const i = document.createElement('input'); i.autocomplete = 'off'; i.autocapitalize = 'off'; i.enterKeyHint = 'go'; i.id = 'clave';
   const ok = document.createElement('button'); ok.textContent = 'OK'; l.append(i, ok); i.focus();
-  await tipear(nueva('peq'), 'pista: ¿a quién extraño? (dos palabras)');
+  await tipear(nueva('peq'), 'pista: dos palabras');
   for (let n = 1; ; n++) {
     await new Promise(r => { ok.onclick = r; i.onkeydown = e => e.key === 'Enter' && r(); });
     if (CLAVES.map(norm).includes(norm(i.value))) return;
@@ -128,7 +127,7 @@ async function corazon() {
   }
   cv.classList.add('late'); await dormir(700);
   await tipear(nueva('final'), FINAL, 90);
-  await tipear(nueva('peq centro'), 'hecho con código y con amor por Antony', 40);
+  await tipear(nueva('peq centro'), 'hecho con código y con amor por mi', 40);
   await responder();
   const b = document.createElement('button'); b.id = 'otra'; b.textContent = '↻ otra vez'; b.onclick = iniciar; P.append(b);
 }
@@ -137,7 +136,7 @@ async function iniciar() {
   await tipear(nueva(), '> hola Melany, te tengo algo de mi para ti');
   const b = document.createElement('button'); b.id = 'play'; b.textContent = '▶ dale play'; P.append(b);
   await new Promise(r => b.onclick = r); b.remove();
-  for (const t of ['> buscando a Melany ... ♥', '> cargando lo que no te dije ... ok', '> compilando mi amor ... 100%']) { await tipear(nueva(), t, 28); await dormir(250); }
+  for (const t of ['> buscando a Melany ... ♥', '> cargando lo que no te dije ... ok', '> compilando  ... 100%']) { await tipear(nueva(), t, 28); await dormir(250); }
   await pedirClave();
   await tipear(nueva('ok'), '> eras tú. pasa ♥'); await dormir(900);
   await carta(); await corazon();
